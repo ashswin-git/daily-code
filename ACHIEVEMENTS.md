@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-03 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-04 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **64 / 100** |
-| **Current streak** | **64** consecutive day folders from Day 1 |
+| **Days done** | **65 / 100** |
+| **Current streak** | **65** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 13 |
+| **Medium** | 14 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -89,8 +89,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-62-ai-keyword-extractor/](./day-62-ai-keyword-extractor/) — Day 62: AI Keyword Extractor (Medium)
 - [x] [day-63-ai-sentiment-analyzer/](./day-63-ai-sentiment-analyzer/) — Day 63: AI Sentiment Analyzer (Medium)
 - [x] [day-64-ai-question-generator/](./day-64-ai-question-generator/) — Day 64: AI Question Generator (Medium)
+- [x] [day-65-ai-quiz-generator/](./day-65-ai-quiz-generator/) — Day 65: AI Quiz Generator (Medium)
 
-_36 days remaining (day-65 … day-100)._
+_35 days remaining (day-66 … day-100)._
 
 ---
 
