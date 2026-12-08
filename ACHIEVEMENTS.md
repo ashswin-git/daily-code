@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-07 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-08 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **68 / 100** |
-| **Current streak** | **68** consecutive day folders from Day 1 |
+| **Days done** | **69 / 100** |
+| **Current streak** | **69** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 17 |
+| **Medium** | 18 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -93,8 +93,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-66-ai-flashcard-generator/](./day-66-ai-flashcard-generator/) — Day 66: AI Flashcard Generator (Medium)
 - [x] [day-67-ai-code-explainer/](./day-67-ai-code-explainer/) — Day 67: AI Code Explainer (Medium)
 - [x] [day-68-ai-error-explainer/](./day-68-ai-error-explainer/) — Day 68: AI Error Explainer (Medium)
+- [x] [day-69-ai-tweet-generator/](./day-69-ai-tweet-generator/) — Day 69: AI Tweet Generator (Medium)
 
-_32 days remaining (day-69 … day-100)._
+_31 days remaining (day-70 … day-100)._
 
 ---
 

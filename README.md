@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-39%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-69%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -65,6 +65,36 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 37 | [day-37-html-to-text-converter](./day-37-html-to-text-converter/) | HTML to clean plain text with lists, quotes, tables, numbered links and wrapping |
 | 38 | [day-38-hex-rgb-color-converter](./day-38-hex-rgb-color-converter/) | HEX / RGB / HSL color converter with swatch, contrast check and named-color hints |
 | 39 | [day-39-color-palette-generator](./day-39-color-palette-generator/) | Color palette generator (harmonies, shades/tints, CSS variables, JSON) |
+| 40 | [day-40-stopwatch](./day-40-stopwatch/) | Terminal stopwatch with lap splits and a fastest/slowest summary |
+| 41 | [day-41-countdown-timer](./day-41-countdown-timer/) | Terminal countdown from a duration or to a specific date and time |
+| 42 | [day-42-pomodoro-timer](./day-42-pomodoro-timer/) | Terminal Pomodoro timer with work sessions and short/long breaks |
+| 43 | [day-43-digital-clock](./day-43-digital-clock/) | Live big-digit terminal clock with 12/24-hour modes and UTC offset |
+| 44 | [day-44-currency-converter](./day-44-currency-converter/) | Convert an amount between currencies using live exchange rates |
+| 45 | [day-45-simple-calculator](./day-45-simple-calculator/) | Evaluate arithmetic expressions from the CLI or an interactive prompt |
+| 46 | [day-46-scientific-calculator](./day-46-scientific-calculator/) | Calculator with trigonometry, logarithms, roots and constants |
+| 47 | [day-47-percentage-calculator](./day-47-percentage-calculator/) | Everyday percentage problems from the command line |
+| 48 | [day-48-emi-calculator](./day-48-emi-calculator/) | Loan EMI calculator (reducing-balance method) |
+| 49 | [day-49-random-decision-maker](./day-49-random-decision-maker/) | Pick a random choice from a list of options |
+| 50 | [day-50-to-do-cli](./day-50-to-do-cli/) | Tiny command-line task manager stored in a local JSON file |
+| 51 | [day-51-notes-cli](./day-51-notes-cli/) | Tiny command-line note taker stored in a local JSON file |
+| 52 | [day-52-ai-text-summarizer](./day-52-ai-text-summarizer/) | Summarize text with the xAI (Grok) API, with an offline fallback |
+| 53 | [day-53-ai-title-generator](./day-53-ai-title-generator/) | Generate catchy titles with the xAI (Grok) API, with an offline fallback |
+| 54 | [day-54-ai-caption-generator](./day-54-ai-caption-generator/) | Generate social captions with the xAI (Grok) API, with an offline fallback |
+| 55 | [day-55-ai-hashtag-generator](./day-55-ai-hashtag-generator/) | Generate hashtags with the xAI (Grok) API, with an offline fallback |
+| 56 | [day-56-ai-bio-generator](./day-56-ai-bio-generator/) | Generate short social bios with the xAI (Grok) API, with an offline fallback |
+| 57 | [day-57-ai-email-generator](./day-57-ai-email-generator/) | Draft emails with the xAI (Grok) API, with an offline template fallback |
+| 58 | [day-58-ai-blog-idea-generator](./day-58-ai-blog-idea-generator/) | Brainstorm blog ideas with the xAI (Grok) API, with an offline fallback |
+| 59 | [day-59-ai-grammar-checker](./day-59-ai-grammar-checker/) | Fix grammar, spelling and punctuation with the xAI (Grok) API, offline fallback |
+| 60 | [day-60-ai-text-rewriter](./day-60-ai-text-rewriter/) | Rewrite text in a different tone with the xAI (Grok) API, offline fallback |
+| 61 | [day-61-ai-translator](./day-61-ai-translator/) | Translate text with the xAI (Grok) API, with a tiny offline phrasebook |
+| 62 | [day-62-ai-keyword-extractor](./day-62-ai-keyword-extractor/) | Extract keywords with the xAI (Grok) API, offline word-frequency fallback |
+| 63 | [day-63-ai-sentiment-analyzer](./day-63-ai-sentiment-analyzer/) | Classify sentiment with the xAI (Grok) API, offline word-list fallback |
+| 64 | [day-64-ai-question-generator](./day-64-ai-question-generator/) | Generate study questions with the xAI (Grok) API, offline fallback |
+| 65 | [day-65-ai-quiz-generator](./day-65-ai-quiz-generator/) | Turn text into a multiple-choice quiz with the xAI (Grok) API |
+| 66 | [day-66-ai-flashcard-generator](./day-66-ai-flashcard-generator/) | Turn text into flashcards with the xAI (Grok) API, CSV export |
+| 67 | [day-67-ai-code-explainer](./day-67-ai-code-explainer/) | Explain code with the xAI (Grok) API, offline Python ast summary |
+| 68 | [day-68-ai-error-explainer](./day-68-ai-error-explainer/) | Explain errors and tracebacks with the xAI (Grok) API, offline hints |
+| 69 | [day-69-ai-tweet-generator](./day-69-ai-tweet-generator/) | Write tweets and threads with the xAI (Grok) API, offline templates, 280-char limit |
 
 ## Progress
 
@@ -111,6 +141,36 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-37-html-to-text-converter](./day-37-html-to-text-converter/)
 - [day-38-hex-rgb-color-converter](./day-38-hex-rgb-color-converter/)
 - [day-39-color-palette-generator](./day-39-color-palette-generator/)
+- [day-40-stopwatch](./day-40-stopwatch/)
+- [day-41-countdown-timer](./day-41-countdown-timer/)
+- [day-42-pomodoro-timer](./day-42-pomodoro-timer/)
+- [day-43-digital-clock](./day-43-digital-clock/)
+- [day-44-currency-converter](./day-44-currency-converter/)
+- [day-45-simple-calculator](./day-45-simple-calculator/)
+- [day-46-scientific-calculator](./day-46-scientific-calculator/)
+- [day-47-percentage-calculator](./day-47-percentage-calculator/)
+- [day-48-emi-calculator](./day-48-emi-calculator/)
+- [day-49-random-decision-maker](./day-49-random-decision-maker/)
+- [day-50-to-do-cli](./day-50-to-do-cli/)
+- [day-51-notes-cli](./day-51-notes-cli/)
+- [day-52-ai-text-summarizer](./day-52-ai-text-summarizer/)
+- [day-53-ai-title-generator](./day-53-ai-title-generator/)
+- [day-54-ai-caption-generator](./day-54-ai-caption-generator/)
+- [day-55-ai-hashtag-generator](./day-55-ai-hashtag-generator/)
+- [day-56-ai-bio-generator](./day-56-ai-bio-generator/)
+- [day-57-ai-email-generator](./day-57-ai-email-generator/)
+- [day-58-ai-blog-idea-generator](./day-58-ai-blog-idea-generator/)
+- [day-59-ai-grammar-checker](./day-59-ai-grammar-checker/)
+- [day-60-ai-text-rewriter](./day-60-ai-text-rewriter/)
+- [day-61-ai-translator](./day-61-ai-translator/)
+- [day-62-ai-keyword-extractor](./day-62-ai-keyword-extractor/)
+- [day-63-ai-sentiment-analyzer](./day-63-ai-sentiment-analyzer/)
+- [day-64-ai-question-generator](./day-64-ai-question-generator/)
+- [day-65-ai-quiz-generator](./day-65-ai-quiz-generator/)
+- [day-66-ai-flashcard-generator](./day-66-ai-flashcard-generator/)
+- [day-67-ai-code-explainer](./day-67-ai-code-explainer/)
+- [day-68-ai-error-explainer](./day-68-ai-error-explainer/)
+- [day-69-ai-tweet-generator](./day-69-ai-tweet-generator/)
 
 Regenerate the achievements doc after adding a day:
 
