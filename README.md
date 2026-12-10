@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-70%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-71%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -96,6 +96,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 68 | [day-68-ai-error-explainer](./day-68-ai-error-explainer/) | Explain errors and tracebacks with the xAI (Grok) API, offline hints |
 | 69 | [day-69-ai-tweet-generator](./day-69-ai-tweet-generator/) | Write tweets and threads with the xAI (Grok) API, offline templates, 280-char limit |
 | 70 | [day-70-ai-readme-generator](./day-70-ai-readme-generator/) | Scan a project folder and write a README.md with the xAI (Grok) API, offline template mode |
+| 71 | [day-71-ai-commit-message-generator](./day-71-ai-commit-message-generator/) | Turn your git diff into a Conventional Commit message with the xAI (Grok) API, offline mode |
 
 ## Progress
 
@@ -173,6 +174,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-68-ai-error-explainer](./day-68-ai-error-explainer/)
 - [day-69-ai-tweet-generator](./day-69-ai-tweet-generator/)
 - [day-70-ai-readme-generator](./day-70-ai-readme-generator/)
+- [day-71-ai-commit-message-generator](./day-71-ai-commit-message-generator/)
 
 Regenerate the achievements doc after adding a day:
 
