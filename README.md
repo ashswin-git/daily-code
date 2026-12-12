@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-72%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-73%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -98,6 +98,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 70 | [day-70-ai-readme-generator](./day-70-ai-readme-generator/) | Scan a project folder and write a README.md with the xAI (Grok) API, offline template mode |
 | 71 | [day-71-ai-commit-message-generator](./day-71-ai-commit-message-generator/) | Turn your git diff into a Conventional Commit message with the xAI (Grok) API, offline mode |
 | 72 | [day-72-github-repository-analyzer](./day-72-github-repository-analyzer/) | Analyze any public GitHub repo: stats, languages, contributors, commits and a health score |
+| 73 | [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/) | Analyze any GitHub user: stars, top languages, best repos, activity and a profile score |
 
 ## Progress
 
@@ -177,6 +178,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-70-ai-readme-generator](./day-70-ai-readme-generator/)
 - [day-71-ai-commit-message-generator](./day-71-ai-commit-message-generator/)
 - [day-72-github-repository-analyzer](./day-72-github-repository-analyzer/)
+- [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/)
 
 Regenerate the achievements doc after adding a day:
 
