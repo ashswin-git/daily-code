@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-11 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-12 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **72 / 100** |
-| **Current streak** | **72** consecutive day folders from Day 1 |
+| **Days done** | **73 / 100** |
+| **Current streak** | **73** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 21 |
+| **Medium** | 22 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -97,8 +97,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-70-ai-readme-generator/](./day-70-ai-readme-generator/) — Day 70: AI README Generator (Medium)
 - [x] [day-71-ai-commit-message-generator/](./day-71-ai-commit-message-generator/) — Day 71: AI Commit Message Generator (Medium)
 - [x] [day-72-github-repository-analyzer/](./day-72-github-repository-analyzer/) — Day 72: GitHub Repository Analyzer (Medium)
+- [x] [day-73-github-profile-analyzer/](./day-73-github-profile-analyzer/) — Day 73: GitHub Profile Analyzer (Medium)
 
-_28 days remaining (day-73 … day-100)._
+_27 days remaining (day-74 … day-100)._
 
 ---
 
