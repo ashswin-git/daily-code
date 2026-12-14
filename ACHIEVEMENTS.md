@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-13 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-14 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **74 / 100** |
-| **Current streak** | **74** consecutive day folders from Day 1 |
+| **Days done** | **75 / 100** |
+| **Current streak** | **75** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 23 |
+| **Medium** | 24 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -20,7 +20,7 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] Day 10
 - [x] Day 25
 - [x] Day 50
-- [ ] Day 75
+- [x] Day 75
 - [ ] Day 100
 
 ### Completed day folders
@@ -99,8 +99,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-72-github-repository-analyzer/](./day-72-github-repository-analyzer/) — Day 72: GitHub Repository Analyzer (Medium)
 - [x] [day-73-github-profile-analyzer/](./day-73-github-profile-analyzer/) — Day 73: GitHub Profile Analyzer (Medium)
 - [x] [day-74-github-star-counter/](./day-74-github-star-counter/) — Day 74: GitHub Star Counter (Medium)
+- [x] [day-75-github-repository-search-tool/](./day-75-github-repository-search-tool/) — Day 75: GitHub Repository Search Tool (Medium)
 
-_26 days remaining (day-75 … day-100)._
+_25 days remaining (day-76 … day-100)._
 
 ---
 
