@@ -100,6 +100,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 72 | [day-72-github-repository-analyzer](./day-72-github-repository-analyzer/) | Analyze any public GitHub repo: stats, languages, contributors, commits and a health score |
 | 73 | [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/) | Analyze any GitHub user: stars, top languages, best repos, activity and a profile score |
 | 74 | [day-74-github-star-counter](./day-74-github-star-counter/) | Count stars for any GitHub user, org or repo and compare them in a leaderboard |
+| 75 | [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/) | Search GitHub repos by keywords, language, stars, topic, owner and recent activity |
 
 ## Progress
 
@@ -181,6 +182,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-72-github-repository-analyzer](./day-72-github-repository-analyzer/)
 - [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/)
 - [day-74-github-star-counter](./day-74-github-star-counter/)
+- [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/)
 
 Regenerate the achievements doc after adding a day:
 
