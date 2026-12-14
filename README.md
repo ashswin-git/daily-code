@@ -101,6 +101,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 73 | [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/) | Analyze any GitHub user: stars, top languages, best repos, activity and a profile score |
 | 74 | [day-74-github-star-counter](./day-74-github-star-counter/) | Count stars for any GitHub user, org or repo and compare them in a leaderboard |
 | 75 | [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/) | Search GitHub repos by keywords, language, stars, topic, owner and recent activity |
+| 76 | [day-76-exam-countdown-study-planner](./day-76-exam-countdown-study-planner/) | Exam countdown and auto study planner website with progress rings, streaks, confetti and a shareable card |
 
 ## Progress
 
@@ -183,6 +184,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-73-github-profile-analyzer](./day-73-github-profile-analyzer/)
 - [day-74-github-star-counter](./day-74-github-star-counter/)
 - [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/)
+- [day-76-exam-countdown-study-planner](./day-76-exam-countdown-study-planner/)
 
 Regenerate the achievements doc after adding a day:
 

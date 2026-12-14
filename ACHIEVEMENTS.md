@@ -9,10 +9,10 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **75 / 100** |
-| **Current streak** | **75** consecutive day folders from Day 1 |
+| **Days done** | **76 / 100** |
+| **Current streak** | **76** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 24 |
+| **Medium** | 25 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -100,8 +100,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-73-github-profile-analyzer/](./day-73-github-profile-analyzer/) — Day 73: GitHub Profile Analyzer (Medium)
 - [x] [day-74-github-star-counter/](./day-74-github-star-counter/) — Day 74: GitHub Star Counter (Medium)
 - [x] [day-75-github-repository-search-tool/](./day-75-github-repository-search-tool/) — Day 75: GitHub Repository Search Tool (Medium)
+- [x] [day-76-exam-countdown-study-planner/](./day-76-exam-countdown-study-planner/) — Day 76: Exam Countdown & Smart Study Planner 🎯 (Medium)
 
-_25 days remaining (day-76 … day-100)._
+_24 days remaining (day-77 … day-100)._
 
 ---
 
