@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExamOrbit · Exam Countdown & Smart Study Planner</title>
+<meta name="description" content="Add your exams, get an auto daily study plan, track progress rings, keep your streak and share a progress card.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="brand"><span class="logo">🎯</span><div><b>ExamOrbit</b><small>Countdown &amp; Smart Study Planner</small></div></div>
+  <div class="actions">
+    <button class="btn ghost" id="shareBtn" title="Export progress card as PNG">🖼️ <span>Share card</span></button>
+    <button class="btn ghost icon" id="themeBtn" aria-label="Toggle dark or light theme">🌙</button>
+    <button class="btn primary" id="addBtn">＋ <span>Add exam</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="grid-top">
+    <div class="glass hero" id="hero"></div>
+    <div class="glass today-card" id="todayCard"></div>
+  </section>
+
+  <h2 class="sec">📅 Your exams <small id="sampleNote"></small></h2>
+  <section class="cards" id="exams"></section>
+
+  <section class="grid-bottom">
+    <div class="glass panel" id="plan"></div>
+    <div class="glass panel" id="detail"></div>
+  </section>
+</main>
+
+<footer>Made with ☕ for Day 76 of <b>#100DaysOfCode</b> · Your data stays in this browser (localStorage)</footer>
+
+<div class="modal" id="addModal" hidden>
+  <form class="glass sheet" id="addForm">
+    <h3>✨ Add an exam</h3>
+    <label>Subject name<input name="name" required maxlength="40" placeholder="e.g. Operating Systems" autocomplete="off"></label>
+    <div class="row2">
+      <label>Exam date<input type="date" name="date" required></label>
+      <label>Icon<select name="emoji"><option>📘</option><option>🧮</option><option>💻</option><option>⚡</option><option>☕</option><option>🧠</option><option>🔬</option><option>📡</option><option>🗄️</option><option>🌐</option></select></label>
+    </div>
+    <label>Topics <em>(one per line or comma separated)</em><textarea name="topics" rows="5" placeholder="Unit 1: Processes&#10;Unit 2: Scheduling&#10;Unit 3: Memory"></textarea></label>
+    <div class="sheet-actions"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn primary" type="submit">Create plan 🚀</button></div>
+  </form>
+</div>
+
+<div class="modal" id="cardModal" hidden>
+  <div class="glass sheet wide">
+    <h3>🖼️ Your progress card</h3>
+    <img id="cardImg" alt="Progress card preview">
+    <div class="sheet-actions"><button type="button" class="btn ghost" data-close>Close</button><button class="btn ghost" id="nativeShare" hidden>📤 Share</button><a class="btn primary" id="dlCard" download="study-progress.png">⬇️ Download PNG</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
