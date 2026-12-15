@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Focus Garden</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body class="mode-focus">
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" class="logo" />
+      <div>
+        <h1>Focus Garden</h1>
+        <p class="tagline" id="greeting">Grow something today</p>
+      </div>
+    </div>
+    <div class="streak glass" id="streakPill" title="Day streak">
+      <span class="fire" id="fire">🔥</span><span id="streakNum">0</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- TIMER VIEW -->
+    <section class="view active" id="view-timer">
+      <div class="segmented glass" role="tablist">
+        <button data-mode="focus" class="seg active">Focus</button>
+        <button data-mode="short" class="seg">Short break</button>
+        <button data-mode="long" class="seg">Long break</button>
+        <span class="seg-pill" id="segPill"></span>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" class="stop-a" />
+              <stop offset="100%" class="stop-b" />
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <circle class="ring-track" cx="120" cy="120" r="104" />
+          <g class="ticks" id="ticks"></g>
+          <circle class="ring-bar" id="ringBar" cx="120" cy="120" r="104" filter="url(#glow)" />
+          <circle class="ring-dot" id="ringDot" cx="120" cy="16" r="6" />
+        </svg>
+        <div class="plant-holder" id="plantHolder"></div>
+        <div class="ring-hint">🌱 Press start to plant</div>
+      </div>
+
+      <div class="time-block">
+        <div class="time" id="time">25:00</div>
+        <div class="stage-line"><span class="stage-chip" id="stageChip">Seed</span><span id="stageHint">Start a session to plant it</span></div>
+        <div class="stage-dots" id="stageDots"></div>
+      </div>
+
+      <div class="controls">
+        <button class="icon-btn glass" id="resetBtn" title="Reset (R)" aria-label="Reset">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" /></svg>
+        </button>
+        <button class="main-btn" id="mainBtn"><span id="mainIcon">▶</span><span id="mainLabel">Start focus</span></button>
+        <button class="icon-btn glass" id="skipBtn" title="Skip (S)" aria-label="Skip">
+          <svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14" /></svg>
+        </button>
+      </div>
+
+      <div class="stats">
+        <div class="stat glass">
+          <div class="mini-ring" id="goalRing"></div>
+          <div><b id="todayCount">0/6</b><span>today</span></div>
+        </div>
+        <div class="stat glass"><div class="stat-ic">⏱️</div><div><b id="focusTime">0m</b><span>focused</span></div></div>
+        <div class="stat glass"><div class="stat-ic">🪴</div><div><b id="gardenCount">0</b><span>grown</span></div></div>
+      </div>
+    </section>
+
+    <!-- GARDEN VIEW -->
+    <section class="view" id="view-garden">
+      <div class="section-head"><h2>Your garden</h2><span class="muted" id="gardenSub">0 plants</span></div>
+      <div class="shelf glass" id="shelf"></div>
+      <div class="section-head"><h2>This week</h2><span class="muted" id="weekSub">0 sessions</span></div>
+      <div class="week glass" id="week"></div>
+      <div class="totals">
+        <div class="glass total"><b id="tSessions">0</b><span>sessions</span></div>
+        <div class="glass total"><b id="tHours">0h</b><span>focus time</span></div>
+        <div class="glass total"><b id="tBest">0</b><span>best streak</span></div>
+      </div>
+    </section>
+
+    <!-- BADGES VIEW -->
+    <section class="view" id="view-badges">
+      <div class="section-head"><h2>Achievements</h2><span class="muted" id="badgeSub">0/12</span></div>
+      <div class="badge-progress"><span id="badgeBar"></span></div>
+      <div class="badges" id="badges"></div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section class="view" id="view-settings">
+      <div class="section-head"><h2>Settings</h2><span class="muted">saved instantly</span></div>
+      <div class="glass settings" id="settingsList"></div>
+      <div class="glass settings toggles">
+        <label class="toggle"><span>🔔 Notifications</span><input type="checkbox" data-key="notify" /><i></i></label>
+        <label class="toggle"><span>🎵 Sounds</span><input type="checkbox" data-key="sound" /><i></i></label>
+        <label class="toggle"><span>⚡ Auto-start next session</span><input type="checkbox" data-key="autoStart" /><i></i></label>
+      </div>
+      <button class="danger" id="wipeBtn">Reset all progress</button>
+      <p class="muted small center">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> opens this popup · <kbd>Space</kbd> start/pause</p>
+    </section>
+  </main>
+
+  <nav class="nav glass">
+    <button data-view="timer" class="active"><span>⏳</span>Timer</button>
+    <button data-view="garden"><span>🌿</span>Garden</button>
+    <button data-view="badges"><span>🏅</span>Badges</button>
+    <button data-view="settings"><span>⚙️</span>Settings</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="shared.js"></script>
+  <script src="sound.js"></script>
+  <script src="plant.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
