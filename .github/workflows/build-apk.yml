@@ -1,0 +1,131 @@
+name: Build APK
+
+# Reusable for any day folder that contains a Capacitor project
+# (package.json + capacitor.config.json).
+#   - Push a tag like `day-78-apk`  -> builds the folder matching `day-78-*`
+#   - Or run manually with the `folder` input (e.g. day-78-daily-expense-tracker)
+# The debug APK is attached to a GitHub Release for the tag.
+
+on:
+  push:
+    tags:
+      - 'day-*-apk'
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: 'Day folder to build (e.g. day-78-daily-expense-tracker)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}-${{ inputs.folder }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve folder and tag
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FOLDER="${{ inputs.folder }}"
+            FOLDER="${FOLDER%/}"
+            NUM=$(echo "$FOLDER" | sed -E 's/^day-([0-9]+)-.*/\1/')
+            TAG="day-${NUM}-apk"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            NUM=$(echo "$TAG" | sed -E 's/^day-([0-9]+)-apk$/\1/')
+            FOLDER=$(find . -maxdepth 1 -type d -name "day-${NUM}-*" -printf '%f\n' | sort | head -n1)
+          fi
+          if [ -z "${FOLDER}" ] || [ ! -d "${FOLDER}" ]; then
+            echo "::error::Could not find a folder for day ${NUM}"; exit 1
+          fi
+          if [ ! -f "${FOLDER}/package.json" ] || [ ! -f "${FOLDER}/capacitor.config.json" ]; then
+            echo "::error::${FOLDER} is not a Capacitor project (needs package.json and capacitor.config.json)"; exit 1
+          fi
+          APP_NAME=$(node -e "console.log(require('./${FOLDER}/capacitor.config.json').appName || '${FOLDER}')")
+          echo "folder=${FOLDER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "num=${NUM}" >> "$GITHUB_OUTPUT"
+          echo "app_name=${APP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Building ${FOLDER} (${APP_NAME}) for tag ${TAG}"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        working-directory: ${{ steps.meta.outputs.folder }}
+        run: npm install --no-audit --no-fund
+
+      - name: Add Android platform
+        working-directory: ${{ steps.meta.outputs.folder }}
+        run: |
+          rm -rf android
+          npx cap add android
+
+      - name: Apply custom Android assets (optional)
+        working-directory: ${{ steps.meta.outputs.folder }}
+        run: |
+          if [ -f android-assets.sh ]; then bash android-assets.sh; else echo "No android-assets.sh, using defaults"; fi
+
+      - name: Sync web assets
+        working-directory: ${{ steps.meta.outputs.folder }}
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: ${{ steps.meta.outputs.folder }}/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK
+        id: apk
+        shell: bash
+        run: |
+          SRC="${{ steps.meta.outputs.folder }}/android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$SRC"
+          OUT="${{ steps.meta.outputs.folder }}-debug.apk"
+          cp "$SRC" "$OUT"
+          ls -lh "$OUT"
+          echo "path=${OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.folder }}-apk
+          path: ${{ steps.apk.outputs.path }}
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "Day ${{ steps.meta.outputs.num }}: ${{ steps.meta.outputs.app_name }} (APK)"
+          body: |
+            Android debug build of [`${{ steps.meta.outputs.folder }}`](https://github.com/${{ github.repository }}/tree/master/${{ steps.meta.outputs.folder }}).
+
+            **Install:** download the `.apk` below on your Android phone, open it and allow "Install unknown apps" if asked.
+            Web version: https://ashswin-git.github.io/daily-code/${{ steps.meta.outputs.folder }}/
+          files: ${{ steps.apk.outputs.path }}
+          fail_on_unmatched_files: true
+          make_latest: true

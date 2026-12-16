@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b1a" />
+  <meta name="description" content="A premium daily expense tracker with categories, monthly budget in ₹, animated charts, a budget health ring and a roast mode." />
+  <title>Expense Tracker 💸</title>
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="app" id="app">
+    <header class="top reveal">
+      <div>
+        <p class="hello" id="hello">Hello 👋</p>
+        <h1>Expense <span class="grad-text">Tracker</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="month-bar reveal" aria-label="Month">
+      <button class="icon-btn sm" id="prevM" aria-label="Previous month">‹</button>
+      <div class="month-label" id="monthLabel">—</div>
+      <button class="icon-btn sm" id="nextM" aria-label="Next month">›</button>
+    </nav>
+
+    <div class="banner hidden" id="sampleBanner">
+      <span>✨ You're looking at sample data</span>
+      <button class="link-btn" id="clearSample">Start fresh</button>
+    </div>
+
+    <!-- Empty state -->
+    <section class="card glass empty hidden" id="empty">
+      <div class="empty-art" aria-hidden="true">
+        <span class="coin c1">🪙</span><span class="wallet">👛</span><span class="coin c2">💸</span>
+      </div>
+      <h2>No expenses yet</h2>
+      <p>Track where every rupee goes. Set a monthly budget, add expenses in two taps, and watch the charts come alive.</p>
+      <div class="empty-actions">
+        <button class="btn primary" id="emptyAdd">➕ Add first expense</button>
+        <button class="btn ghost" id="emptySample">✨ Try with sample data</button>
+      </div>
+    </section>
+
+    <div id="dash">
+      <!-- Hero: budget health ring -->
+      <section class="card glass hero reveal">
+        <button class="ring-wrap" id="ringWrap" aria-label="Run budget health check">
+          <svg viewBox="0 0 200 200" class="ring">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" id="rg1" stop-color="#34d399" />
+                <stop offset="100%" id="rg2" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="82" class="ring-track" />
+            <circle cx="100" cy="100" r="82" class="ring-bar" id="ringBar" stroke="url(#ringGrad)" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-label">Spent</span>
+            <strong id="spentVal">₹0</strong>
+            <span class="ring-sub" id="ofBudget">of ₹0</span>
+          </div>
+        </button>
+        <div class="hero-side">
+          <div class="health-pill" id="healthPill">💚 Healthy</div>
+          <div class="kv"><span>Left this month</span><strong id="leftVal">₹0</strong></div>
+          <div class="kv"><span>Safe to spend / day</span><strong id="perDay">₹0</strong></div>
+          <div class="kv"><span>Month-end pace</span><strong id="paceVal">₹0</strong></div>
+          <button class="chip-btn glow" id="checkBtn">🩺 Health check</button>
+        </div>
+      </section>
+
+      <section class="stats reveal">
+        <div class="stat glass"><span class="stat-emoji">☀️</span><span class="stat-label">Today</span><strong id="todayVal">₹0</strong></div>
+        <div class="stat glass"><span class="stat-emoji">📅</span><span class="stat-label">Last 7 days</span><strong id="weekVal">₹0</strong></div>
+        <div class="stat glass"><span class="stat-emoji">📊</span><span class="stat-label">Daily avg</span><strong id="avgVal">₹0</strong></div>
+      </section>
+
+      <section class="card glass reveal">
+        <div class="card-head">
+          <h2>Where it went</h2>
+          <span class="muted" id="catCount"></span>
+        </div>
+        <div class="donut-row">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 160 160" class="donut" id="donut"></svg>
+            <div class="donut-center"><span id="donutEmoji">🧾</span><small id="donutText">0 items</small></div>
+          </div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+      </section>
+
+      <section class="card glass reveal">
+        <div class="card-head">
+          <h2>Daily spending</h2>
+          <span class="muted"><i class="dot-line"></i> safe daily limit</span>
+        </div>
+        <div class="bars-wrap">
+          <div class="limit-line" id="limitLine"></div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </section>
+
+      <section class="card glass reveal">
+        <div class="card-head">
+          <h2>Transactions</h2>
+          <button class="chip-btn" id="shareBtn">📸 Share month</button>
+        </div>
+        <div class="filters" id="filters"></div>
+        <div class="list" id="list"></div>
+      </section>
+
+      <p class="foot">Data stays on your device · <span id="footCount"></span></p>
+    </div>
+  </main>
+
+  <button class="fab" id="addBtn" aria-label="Add expense"><span>＋</span></button>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Add / edit sheet -->
+  <section class="sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h3 id="addTitle">New expense</h3>
+      <button class="icon-btn sm" data-close aria-label="Close">✕</button>
+    </div>
+    <form id="addForm" autocomplete="off">
+      <label class="amount-box">
+        <span class="rupee">₹</span>
+        <input id="amtInput" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0" required />
+      </label>
+      <div class="quick" id="quick">
+        <button type="button" data-q="50">+50</button><button type="button" data-q="100">+100</button>
+        <button type="button" data-q="500">+500</button><button type="button" data-q="1000">+1000</button>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="row2">
+        <input id="noteInput" class="field" type="text" maxlength="40" placeholder="Note (e.g. Chai with friends)" />
+        <input id="dateInput" class="field" type="date" required />
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn danger hidden" id="delBtn">🗑️ Delete</button>
+        <button type="submit" class="btn primary grow" id="saveBtn">Add expense</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Settings sheet -->
+  <section class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h3 id="setTitle">Settings</h3>
+      <button class="icon-btn sm" data-close aria-label="Close">✕</button>
+    </div>
+    <label class="set-row">
+      <span><b>Monthly budget</b><small>Used by the health ring and daily limit</small></span>
+      <span class="budget-input"><i>₹</i><input id="budgetInput" type="number" inputmode="numeric" min="100" step="100" /></span>
+    </label>
+    <label class="set-row">
+      <span><b>🔥 Roast mode</b><small>Get roasted when you overspend</small></span>
+      <input type="checkbox" class="switch" id="roastToggle" />
+    </label>
+    <label class="set-row">
+      <span><b>🎉 Confetti</b><small>Celebrate when you're under budget</small></span>
+      <input type="checkbox" class="switch" id="confettiToggle" />
+    </label>
+    <div class="set-buttons">
+      <button class="btn ghost" id="sampleBtn">✨ Load sample data</button>
+      <button class="btn ghost" id="csvBtn">⬇️ Export CSV</button>
+      <button class="btn danger" id="resetBtn">🧹 Reset everything</button>
+    </div>
+  </section>
+
+  <!-- Roast / praise modal -->
+  <div class="modal" id="verdict" role="dialog" aria-modal="true">
+    <div class="verdict-card glass">
+      <div class="verdict-emoji" id="vEmoji">🔥</div>
+      <h3 id="vTitle">Roast mode</h3>
+      <p id="vText"></p>
+      <div class="verdict-actions">
+        <button class="btn ghost" id="vAgain">🎲 Another one</button>
+        <button class="btn primary" data-close>Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share modal -->
+  <div class="modal" id="shareModal" role="dialog" aria-modal="true">
+    <div class="share-box">
+      <img id="shareImg" alt="Monthly summary card" />
+      <p class="muted small" id="shareHint">Your monthly summary card is ready ✨</p>
+      <div class="verdict-actions">
+        <button class="btn ghost" data-close>Close</button>
+        <button class="btn ghost hidden" id="nativeShare">📤 Share</button>
+        <a class="btn primary" id="downloadPng" download="expense-summary.png">⬇️ Download PNG</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
