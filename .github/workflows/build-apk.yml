@@ -95,11 +95,27 @@ jobs:
         working-directory: ${{ steps.meta.outputs.folder }}
         run: npx cap sync android
 
+      - name: Use Google's Maven Central mirror (avoids 429 rate limits)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-mirror.gradle <<'GRADLE'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          allprojects {
+            buildscript { repositories { maven { url mirror } } }
+            repositories { maven { url mirror } }
+          }
+          GRADLE
+
       - name: Build debug APK
         working-directory: ${{ steps.meta.outputs.folder }}/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          for attempt in 1 2 3; do
+            if ./gradlew assembleDebug --no-daemon --stacktrace; then exit 0; fi
+            echo "Gradle build failed (attempt ${attempt}), retrying in 60s..."
+            sleep 60
+          done
+          exit 1
 
       - name: Rename APK
         id: apk
