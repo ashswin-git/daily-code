@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-77%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-78%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -103,6 +103,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 75 | [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/) | Search GitHub repos by keywords, language, stars, topic, owner and recent activity |
 | 76 | [day-76-exam-countdown-study-planner](./day-76-exam-countdown-study-planner/) | Exam countdown and auto study planner website with progress rings, streaks, confetti and a shareable card |
 | 77 | [day-77-focus-garden-pomodoro](./day-77-focus-garden-pomodoro/) | Chrome/Edge MV3 Pomodoro extension where a plant grows with every focus session, with streaks, badges and confetti |
+| 78 | [day-78-daily-expense-tracker](./day-78-daily-expense-tracker/) | Android APK + web expense tracker with a budget health ring, animated charts, roast mode and a shareable monthly card |
 
 ## Progress
 
@@ -187,6 +188,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-75-github-repository-search-tool](./day-75-github-repository-search-tool/)
 - [day-76-exam-countdown-study-planner](./day-76-exam-countdown-study-planner/)
 - [day-77-focus-garden-pomodoro](./day-77-focus-garden-pomodoro/)
+- [day-78-daily-expense-tracker](./day-78-daily-expense-tracker/)
 
 Regenerate the achievements doc after adding a day:
 

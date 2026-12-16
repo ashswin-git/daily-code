@@ -1,0 +1,9 @@
+{
+  "appId": "com.ashswin.expensetracker",
+  "appName": "Expense Tracker",
+  "webDir": "www",
+  "backgroundColor": "#0b0b1a",
+  "android": {
+    "backgroundColor": "#0b0b1a"
+  }
+}
