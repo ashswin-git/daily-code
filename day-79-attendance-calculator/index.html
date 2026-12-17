@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunkMeter · Attendance Calculator (75% rule)</title>
+<meta name="description" content="Per subject attendance calculator: see how many classes you can safely bunk or must attend to hit 75%, with a live Bunk Planner and a shareable report card.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="brand"><span class="logo">📊</span><div><b>BunkMeter</b><small>Attendance Calculator · 75% rule</small></div></div>
+  <div class="actions">
+    <button class="btn ghost" id="shareBtn" title="Download report card as PNG">🖼️ <span>Report card</span></button>
+    <button class="btn ghost icon" id="themeBtn" aria-label="Toggle dark or light theme">🌙</button>
+    <button class="btn primary" id="addBtn">＋ <span>Add subject</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="grid-top">
+    <div class="glass hero">
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 240 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="gg" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff4d6d"/><stop offset=".55" stop-color="#ffb347"/><stop offset="1" stop-color="#2ee59d"/>
+            </linearGradient>
+          </defs>
+          <path class="g-track" d="M20 120 A100 100 0 0 1 220 120"/>
+          <path class="g-fill" id="gFill" d="M20 120 A100 100 0 0 1 220 120"/>
+          <line class="g-target" id="gTarget" x1="120" y1="12" x2="120" y2="30"/>
+          <g id="needle" class="needle"><line x1="120" y1="120" x2="120" y2="34"/><circle cx="120" cy="120" r="9"/></g>
+        </svg>
+        <div class="gauge-num"><span id="overallPct">0</span><small>%</small></div>
+        <div class="gauge-label">Overall attendance</div>
+      </div>
+      <div class="hero-info">
+        <div class="status-pill" id="statusPill">—</div>
+        <p class="mood" id="mood"></p>
+        <div class="stats">
+          <div><b id="stSafe">0</b><small>✅ Safe</small></div>
+          <div><b id="stRisk">0</b><small>⚠️ Danger</small></div>
+          <div><b id="stBunk">0</b><small>😎 Bunks left</small></div>
+          <div><b id="stNeed">0</b><small>📚 To attend</small></div>
+        </div>
+        <div class="target-row">
+          <label for="target">🎯 Target</label>
+          <input type="range" id="target" min="50" max="95" step="1">
+          <b id="targetVal">75%</b>
+        </div>
+        <div class="mode-row">
+          <span>Message mode</span>
+          <div class="seg" id="modeSeg">
+            <button data-mode="praise">😇 Praise</button>
+            <button data-mode="roast">🔥 Roast</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass planner">
+      <h3>🧪 Bunk Planner <small>simulate before you skip</small></h3>
+      <label class="lbl" for="planSub">Subject</label>
+      <select id="planSub"></select>
+      <div class="plan-sliders">
+        <label class="lbl">😴 Skip next <b id="skipVal">0</b> classes</label>
+        <input type="range" id="skipN" min="0" max="20" value="2">
+        <label class="lbl">🙋 Attend next <b id="attVal">0</b> classes</label>
+        <input type="range" id="attN" min="0" max="20" value="0">
+      </div>
+      <div class="sim">
+        <div class="sim-bar"><div class="sim-fill" id="simFill"></div><div class="sim-target" id="simTarget"></div></div>
+        <div class="sim-nums">
+          <span>Now <b id="simNow">0%</b></span>
+          <span class="arrow">➜</span>
+          <span>After <b id="simAfter">0%</b></span>
+        </div>
+        <p class="sim-msg" id="simMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec">📚 Your subjects <small id="sampleNote"></small></h2>
+  <section class="cards" id="cards"></section>
+</main>
+
+<footer class="foot">Data stays in your browser (localStorage). Day 79 of 100 · daily-code</footer>
+
+<div class="modal" id="modal" hidden>
+  <form class="glass modal-card" id="form">
+    <h3 id="formTitle">Add subject</h3>
+    <div class="row2">
+      <label>Icon<input id="fIcon" maxlength="4" value="📘"></label>
+      <label class="grow">Subject name<input id="fName" required maxlength="30" placeholder="e.g. Computer Networks"></label>
+    </div>
+    <div class="row2">
+      <label>Attended<input id="fAtt" type="number" min="0" required value="0"></label>
+      <label>Total held<input id="fTot" type="number" min="0" required value="0"></label>
+    </div>
+    <p class="form-err" id="formErr"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-16 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-17 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **78 / 100** |
-| **Current streak** | **78** consecutive day folders from Day 1 |
+| **Days done** | **79 / 100** |
+| **Current streak** | **79** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 27 |
+| **Medium** | 28 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -103,8 +103,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-76-exam-countdown-study-planner/](./day-76-exam-countdown-study-planner/) — Day 76: Exam Countdown & Smart Study Planner 🎯 (Medium)
 - [x] [day-77-focus-garden-pomodoro/](./day-77-focus-garden-pomodoro/) — Day 77: Focus Garden Pomodoro 🌱 (Medium)
 - [x] [day-78-daily-expense-tracker/](./day-78-daily-expense-tracker/) — Day 78: Daily Expense Tracker 💸 (Medium)
+- [x] [day-79-attendance-calculator/](./day-79-attendance-calculator/) — Day 79: Attendance Calculator 📊 (Medium)
 
-_22 days remaining (day-79 … day-100)._
+_21 days remaining (day-80 … day-100)._
 
 ---
 
