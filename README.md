@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-79%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-80%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -105,6 +105,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 77 | [day-77-focus-garden-pomodoro](./day-77-focus-garden-pomodoro/) | Chrome/Edge MV3 Pomodoro extension where a plant grows with every focus session, with streaks, badges and confetti |
 | 78 | [day-78-daily-expense-tracker](./day-78-daily-expense-tracker/) | Android APK + web expense tracker with a budget health ring, animated charts, roast mode and a shareable monthly card |
 | 79 | [day-79-attendance-calculator](./day-79-attendance-calculator/) | 75% rule attendance calculator website with a Bunk Planner, animated gauge, roast mode, confetti and a PNG report card |
+| 80 | [day-80-sgpa-cgpa-goal-planner](./day-80-sgpa-cgpa-goal-planner/) | CLI SGPA/CGPA calculator and goal planner with a Target CGPA Goal Planner, Next-Semester Grade Recipe, What-If simulator, badges and an SVG report card |
 
 ## Progress
 
@@ -191,6 +192,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-77-focus-garden-pomodoro](./day-77-focus-garden-pomodoro/)
 - [day-78-daily-expense-tracker](./day-78-daily-expense-tracker/)
 - [day-79-attendance-calculator](./day-79-attendance-calculator/)
+- [day-80-sgpa-cgpa-goal-planner](./day-80-sgpa-cgpa-goal-planner/)
 
 Regenerate the achievements doc after adding a day:
 

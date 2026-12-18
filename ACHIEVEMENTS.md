@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-17 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-18 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **79 / 100** |
-| **Current streak** | **79** consecutive day folders from Day 1 |
+| **Days done** | **80 / 100** |
+| **Current streak** | **80** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 28 |
+| **Medium** | 29 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -104,8 +104,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-77-focus-garden-pomodoro/](./day-77-focus-garden-pomodoro/) — Day 77: Focus Garden Pomodoro 🌱 (Medium)
 - [x] [day-78-daily-expense-tracker/](./day-78-daily-expense-tracker/) — Day 78: Daily Expense Tracker 💸 (Medium)
 - [x] [day-79-attendance-calculator/](./day-79-attendance-calculator/) — Day 79: Attendance Calculator 📊 (Medium)
+- [x] [day-80-sgpa-cgpa-goal-planner/](./day-80-sgpa-cgpa-goal-planner/) — Day 80: SGPA/CGPA Calculator & Goal Planner 🎓 (Medium)
 
-_21 days remaining (day-80 … day-100)._
+_20 days remaining (day-81 … day-100)._
 
 ---
 
