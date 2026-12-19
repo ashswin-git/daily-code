@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeTurbo — Typing Speed Racer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar glass-card">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>TypeTurbo</h1>
+            <span class="day-pill">DAY 81</span>
+          </div>
+          <p class="brand-sub">Neon Typing Speed Racer</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="segmented" role="group" aria-label="Game mode">
+          <button class="seg-btn active" data-mode="race" id="mode-race">🏁 Race</button>
+          <button class="seg-btn" data-mode="sprint30" id="mode-sprint30">⏱ 30s</button>
+          <button class="seg-btn" data-mode="sprint60" id="mode-sprint60">⏱ 60s</button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Text category">
+          <button class="seg-btn active" data-cat="code" id="cat-code">💻 CSE &amp; Code</button>
+          <button class="seg-btn" data-cat="tech" id="cat-tech">🤖 Tech &amp; AI</button>
+          <button class="seg-btn" data-cat="quotes" id="cat-quotes">🔥 Quotes</button>
+        </div>
+
+        <div class="icon-actions">
+          <button class="icon-btn" id="sound-toggle" title="Toggle mechanical key sound" aria-label="Toggle sound">
+            <span id="sound-icon">🔊</span>
+          </button>
+          <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light theme" aria-label="Toggle theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Race Track -->
+    <section class="track-card glass-card" aria-label="Live race track">
+      <div class="track-header">
+        <div class="track-title">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="race-status-text">Ready on the Grid — Start typing to launch!</span>
+        </div>
+        <div class="track-meta">
+          <span class="pb-chip" id="pb-chip">🏆 Personal Best: <strong id="pb-wpm-label">62</strong> WPM</span>
+          <span class="rank-live-chip" id="live-rank-chip">Position: <strong id="live-rank-label">1st</strong> / 4</span>
+        </div>
+      </div>
+
+      <div class="race-track" id="race-track">
+        <div class="track-markers" aria-hidden="true">
+          <span style="left: 25%">25%</span>
+          <span style="left: 50%">50%</span>
+          <span style="left: 75%">75%</span>
+        </div>
+        <div class="finish-line" aria-hidden="true"></div>
+
+        <!-- Lane 1: Player -->
+        <div class="lane lane-player">
+          <div class="lane-info">
+            <span class="racer-name">You <span class="you-tag">YOU</span></span>
+            <span class="racer-wpm" id="wpm-lane-player">0 WPM</span>
+          </div>
+          <div class="lane-road">
+            <div class="pb-ghost-marker" id="pb-ghost-marker" title="Personal Best Ghost">
+              <span class="ghost-dot">👻</span>
+            </div>
+            <div class="lane-progress-fill player-fill" id="fill-player"></div>
+            <div class="car-wrap" id="car-player">
+              <div class="speed-trail player-trail"></div>
+              <svg class="car-svg car-cyan" viewBox="0 0 64 26" aria-hidden="true">
+                <path d="M6 18 L10 10 Q16 5 28 5 L42 5 Q52 6 58 13 L60 18 Q60 21 56 21 L8 21 Q5 21 6 18 Z" fill="currentColor" />
+                <path d="M18 11 L24 7 L39 7 L45 11 Z" fill="#07111f" opacity="0.85" />
+                <circle cx="17" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <circle cx="48" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <rect x="55" y="13" width="4" height="3" rx="1" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 2: Campus Rookie -->
+        <div class="lane">
+          <div class="lane-info">
+            <span class="racer-name">Campus Rookie</span>
+            <span class="racer-wpm" id="wpm-lane-bot1">40 WPM</span>
+          </div>
+          <div class="lane-road">
+            <div class="lane-progress-fill bot1-fill" id="fill-bot1"></div>
+            <div class="car-wrap" id="car-bot1">
+              <svg class="car-svg car-emerald" viewBox="0 0 64 26" aria-hidden="true">
+                <path d="M6 18 L10 10 Q16 5 28 5 L42 5 Q52 6 58 13 L60 18 Q60 21 56 21 L8 21 Q5 21 6 18 Z" fill="currentColor" />
+                <path d="M18 11 L24 7 L39 7 L45 11 Z" fill="#07111f" opacity="0.85" />
+                <circle cx="17" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <circle cx="48" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <rect x="55" y="13" width="4" height="3" rx="1" fill="#fef08a" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 3: CSE Pro -->
+        <div class="lane">
+          <div class="lane-info">
+            <span class="racer-name">CSE Pro</span>
+            <span class="racer-wpm" id="wpm-lane-bot2">65 WPM</span>
+          </div>
+          <div class="lane-road">
+            <div class="lane-progress-fill bot2-fill" id="fill-bot2"></div>
+            <div class="car-wrap" id="car-bot2">
+              <svg class="car-svg car-amber" viewBox="0 0 64 26" aria-hidden="true">
+                <path d="M6 18 L10 10 Q16 5 28 5 L42 5 Q52 6 58 13 L60 18 Q60 21 56 21 L8 21 Q5 21 6 18 Z" fill="currentColor" />
+                <path d="M18 11 L24 7 L39 7 L45 11 Z" fill="#07111f" opacity="0.85" />
+                <circle cx="17" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <circle cx="48" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <rect x="55" y="13" width="4" height="3" rx="1" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 4: 10x Dev -->
+        <div class="lane">
+          <div class="lane-info">
+            <span class="racer-name">10x Dev ⚡</span>
+            <span class="racer-wpm" id="wpm-lane-bot3">95 WPM</span>
+          </div>
+          <div class="lane-road">
+            <div class="lane-progress-fill bot3-fill" id="fill-bot3"></div>
+            <div class="car-wrap" id="car-bot3">
+              <svg class="car-svg car-purple" viewBox="0 0 64 26" aria-hidden="true">
+                <path d="M6 18 L10 10 Q16 5 28 5 L42 5 Q52 6 58 13 L60 18 Q60 21 56 21 L8 21 Q5 21 6 18 Z" fill="currentColor" />
+                <path d="M18 11 L24 7 L39 7 L45 11 Z" fill="#07111f" opacity="0.85" />
+                <circle cx="17" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <circle cx="48" cy="21" r="4.2" fill="#0b1220" stroke="#e2e8f0" stroke-width="1.6" />
+                <rect x="55" y="13" width="4" height="3" rx="1" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live HUD + Typing Arena -->
+    <section class="arena-card glass-card">
+      <div class="hud-grid">
+        <div class="hud-stat">
+          <span class="hud-label">SPEED</span>
+          <div class="hud-val cyan-glow"><span id="stat-wpm">0</span> <small>WPM</small></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">ACCURACY</span>
+          <div class="hud-val" id="stat-acc-wrap"><span id="stat-acc">100</span><small>%</small></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">STREAK</span>
+          <div class="hud-val amber-glow" id="stat-streak-wrap"><span id="stat-streak">0</span> <span class="streak-fire" id="streak-fire">🔥</span></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label" id="stat-time-label">TIME</span>
+          <div class="hud-val"><span id="stat-time">0.0</span><small>s</small></div>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">PROGRESS</span>
+          <div class="hud-val purple-glow"><span id="stat-progress">0</span><small>%</small></div>
+        </div>
+      </div>
+
+      <div class="passage-meta">
+        <span class="snippet-badge" id="snippet-title">Python • Binary Search</span>
+        <div class="arena-actions">
+          <button class="btn-ghost" id="btn-restart" title="Restart current passage (Tab)">↻ Restart</button>
+          <button class="btn-ghost" id="btn-next" title="Load a new passage">⚡ New Track</button>
+        </div>
+      </div>
+
+      <div class="typing-box" id="typing-box" tabindex="0" role="textbox" aria-label="Typing area">
+        <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Type here" />
+        <div class="passage-display" id="passage-display"></div>
+        <div class="focus-hint" id="focus-hint">Click here or start typing to race</div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Leaderboard & Achievements -->
+    <section class="bottom-grid">
+      <div class="panel-card glass-card">
+        <div class="panel-head">
+          <h2>🏆 High Scores Leaderboard</h2>
+          <button class="btn-tiny" id="btn-clear-lb" title="Reset leaderboard to defaults">Reset</button>
+        </div>
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Racer</th>
+                <th>WPM</th>
+                <th>Acc</th>
+                <th>Mode</th>
+                <th>Rank</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card glass-card">
+        <div class="panel-head">
+          <h2>🎖️ Achievements &amp; Badges</h2>
+          <span class="badge-counter" id="badge-counter">0 / 6 Unlocked</span>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Results Modal -->
+  <div class="modal-backdrop hidden" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="btn-close-modal" aria-label="Close results">✕</button>
+      <div class="result-top">
+        <div class="result-place-badge" id="result-place-badge">🏆 1st Place!</div>
+        <div class="pb-new-badge hidden" id="pb-new-badge">✨ NEW PERSONAL BEST!</div>
+      </div>
+      <h2 id="result-title" class="result-rank-title">⚡ 10x Keyboard Ninja</h2>
+      <p class="result-subtitle" id="result-subtitle">CSE &amp; Code • Race Mode</p>
+
+      <div class="result-stats-grid">
+        <div class="r-stat">
+          <span class="r-label">FINAL WPM</span>
+          <strong class="r-val cyan-glow" id="res-wpm">0</strong>
+        </div>
+        <div class="r-stat">
+          <span class="r-label">ACCURACY</span>
+          <strong class="r-val" id="res-acc">100%</strong>
+        </div>
+        <div class="r-stat">
+          <span class="r-label">MAX STREAK</span>
+          <strong class="r-val amber-glow" id="res-streak">0 🔥</strong>
+        </div>
+        <div class="r-stat">
+          <span class="r-label">TIME</span>
+          <strong class="r-val" id="res-time">0.0s</strong>
+        </div>
+      </div>
+
+      <div class="sparkline-card">
+        <div class="sparkline-head">
+          <span>WPM Telemetry Over Time</span>
+          <span id="res-peak-wpm">Peak: 0 WPM</span>
+        </div>
+        <svg id="wpm-sparkline" viewBox="0 0 420 90" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-download-card">📸 Download Result Card (PNG)</button>
+        <button class="btn-secondary" id="btn-modal-again">↻ Race Again</button>
+        <button class="btn-secondary" id="btn-modal-next">⚡ Next Track</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
