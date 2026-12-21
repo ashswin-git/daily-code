@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "MoodReel - Mood-Based Movie & Series Picker",
+  "short_name": "MoodReel",
+  "version": "1.0.0",
+  "description": "Pick a mood and get movie & series suggestions with a slot-machine Mood Reel spin. Save picks to your watchlist and share a ticket-style pick card.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MoodReel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Open MoodReel"
+    }
+  },
+  "minimum_chrome_version": "96"
+}
