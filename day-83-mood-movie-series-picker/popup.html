@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodReel</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="bg-blob b1"></div>
+  <div class="bg-blob b2"></div>
+  <div class="bg-blob b3"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" class="logo" />
+      <div>
+        <h1>Mood<span>Reel</span></h1>
+        <p class="tagline" id="tagline">What's the vibe tonight?</p>
+      </div>
+    </div>
+    <button class="count-pill glass" id="watchlistTabBtn" title="Open watchlist" aria-label="Open watchlist">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg><span id="watchCount">0</span>
+    </button>
+  </header>
+
+  <nav class="tabs glass" role="tablist">
+    <button class="tab active" data-tab="pick" role="tab">✨ Pick</button>
+    <button class="tab" data-tab="watch" role="tab"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg> Watchlist <span class="badge" id="tabBadge">0</span></button>
+    <span class="tab-pill" id="tabPill"></span>
+  </nav>
+
+  <main>
+    <!-- PICK VIEW -->
+    <section class="view active" id="view-pick">
+      <div class="mood-grid" id="moodGrid" role="radiogroup" aria-label="Pick a mood"></div>
+
+      <div class="filters">
+        <div class="segmented glass" id="typeSeg">
+          <button data-type="all" class="active">All</button>
+          <button data-type="movie">Movies</button>
+          <button data-type="series">Series</button>
+        </div>
+      </div>
+
+      <div class="reel glass" id="reel" aria-live="polite">
+        <div class="reel-side left"></div>
+        <div class="reel-window" id="reelWindow">
+          <div class="reel-strip" id="reelStrip"></div>
+          <div class="reel-shade top"></div>
+          <div class="reel-shade bottom"></div>
+          <div class="reel-marker"></div>
+        </div>
+        <div class="reel-side right"></div>
+      </div>
+
+      <button class="spin-btn" id="spinBtn">
+        <span class="spin-ico">🎰</span><span id="spinLabel">Pick a mood to spin</span>
+      </button>
+
+      <article class="pick-card glass" id="pickCard" hidden></article>
+
+      <div class="empty glass" id="emptyState">
+        <div class="empty-emoji">🍿</div>
+        <h2>Can't decide what to watch?</h2>
+        <p>Tap a mood above and spin the <b>Mood Reel</b>. Or start with a crowd favourite:</p>
+        <div class="samples" id="samples"></div>
+      </div>
+    </section>
+
+    <!-- WATCHLIST VIEW -->
+    <section class="view" id="view-watch">
+      <div class="watch-head">
+        <div class="segmented glass small" id="watchFilter">
+          <button data-f="all" class="active">All</button>
+          <button data-f="todo">To watch</button>
+          <button data-f="seen">Watched</button>
+        </div>
+        <button class="link-btn" id="clearSeen">Clear watched</button>
+      </div>
+      <div class="progress glass" id="watchProgress" hidden>
+        <div class="progress-row"><span id="progressText"></span><span id="progressPct"></span></div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+      <div class="watch-list" id="watchList"></div>
+      <div class="empty glass" id="watchEmpty">
+        <div class="empty-emoji">📭</div>
+        <h2>Your watchlist is empty</h2>
+        <p>Spin the Mood Reel and tap <b>+ Watchlist</b> on anything you like. Here are a few to start with:</p>
+        <div class="samples" id="watchSamples"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Share card modal -->
+  <div class="modal" id="shareModal" hidden>
+    <div class="modal-card glass">
+      <div class="modal-head"><h3>Share your pick</h3><button class="close" id="closeShare" aria-label="Close">✕</button></div>
+      <img id="shareImg" alt="MoodReel pick card" />
+      <div class="modal-actions">
+        <button class="btn primary" id="downloadCard">Download PNG</button>
+        <button class="btn" id="copyCard">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
