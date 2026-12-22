@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-21 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-22 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **83 / 100** |
-| **Current streak** | **83** consecutive day folders from Day 1 |
+| **Days done** | **84 / 100** |
+| **Current streak** | **84** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 32 |
+| **Medium** | 33 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -108,8 +108,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-81-typing-speed-racer/](./day-81-typing-speed-racer/) — Day 81: Typing Speed Racer 🏎️ (Medium)
 - [x] [day-82-dsa-quiz-master/](./day-82-dsa-quiz-master/) — Day 82: DSA Quiz Master 🧠 (Medium)
 - [x] [day-83-mood-movie-series-picker/](./day-83-mood-movie-series-picker/) — Day 83: Mood-Based Movie & Series Picker (MoodReel) 🍿 (Medium)
+- [x] [day-84-habit-streak-tracker/](./day-84-habit-streak-tracker/) — Day 84: Habit Streak Tracker 🔥 (Medium)
 
-_17 days remaining (day-84 … day-100)._
+_16 days remaining (day-85 … day-100)._
 
 ---
 
