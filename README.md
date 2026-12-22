@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-83%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-84%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -109,6 +109,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 81 | [day-81-typing-speed-racer](./day-81-typing-speed-racer/) | Neon typing speed racer website with a live 4-lane AI bot race track, CSE code & AI tracks, WPM sparkline, badges, leaderboard and a PNG result card |
 | 82 | [day-82-dsa-quiz-master](./day-82-dsa-quiz-master/) | Rich terminal CSE interview MCQ quiz with 49 questions, topic-wise scorecards, explanations, Weak-Spot Drill, XP levels and 11 unlockable badges |
 | 83 | [day-83-mood-movie-series-picker](./day-83-mood-movie-series-picker/) | Chrome/Edge MV3 MoodReel extension: pick a mood, spin a slot-machine Mood Reel for movie & series picks, keep a watchlist and share a ticket-style pick card |
+| 84 | [day-84-habit-streak-tracker](./day-84-habit-streak-tracker/) | Windows desktop (EXE) habit streak tracker with an animated streak fire, GitHub-style contribution grid, confetti and 8 achievements |
 
 ## Progress
 
@@ -199,6 +200,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-81-typing-speed-racer](./day-81-typing-speed-racer/)
 - [day-82-dsa-quiz-master](./day-82-dsa-quiz-master/)
 - [day-83-mood-movie-series-picker](./day-83-mood-movie-series-picker/)
+- [day-84-habit-streak-tracker](./day-84-habit-streak-tracker/)
 
 Regenerate the achievements doc after adding a day:
 
