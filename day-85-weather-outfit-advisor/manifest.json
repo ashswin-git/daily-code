@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Weather & Outfit Advisor",
+  "short_name": "Outfit Advisor",
+  "version": "1.0.0",
+  "description": "Live weather from Open-Meteo with animated weather icons, smart outfit picks for every vibe, a what-to-carry checklist and a shareable outfit card.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Weather & Outfit Advisor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "minimum_chrome_version": "96"
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="icons/icon32.png" />
+  <title>Weather &amp; Outfit Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-weather="sunny" data-theme="light">
+  <div class="sky" aria-hidden="true">
+    <div class="sky-layer sky-a"></div>
+    <div class="sky-layer sky-b"></div>
+    <canvas id="particles"></canvas>
+  </div>
+
+  <main class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon" />
+        <div>
+          <h1>Outfit Advisor</h1>
+          <p class="brand-sub">Weather-smart looks, every day</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="seg unit-seg" role="group" aria-label="Temperature unit">
+          <button id="unitC" class="seg-btn active" type="button">°C</button>
+          <button id="unitF" class="seg-btn" type="button">°F</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle light / dark" aria-label="Toggle theme">
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search -->
+    <section class="search-wrap">
+      <form id="searchForm" class="search glass" autocomplete="off">
+        <svg class="search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="searchInput" type="text" placeholder="Search any city…" aria-label="Search city" />
+        <button id="locBtn" class="loc-btn" type="button" title="Use my location" aria-label="Use my location">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+        </button>
+      </form>
+      <ul id="results" class="results glass" hidden></ul>
+    </section>
+
+    <div id="chips" class="chips" aria-label="Quick cities"></div>
+
+    <div id="status" class="status" hidden></div>
+
+    <!-- Hero -->
+    <section class="hero glass" id="hero">
+      <div class="hero-left">
+        <div class="place-row">
+          <svg class="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span id="placeName" class="place">Loading…</span>
+          <button id="favBtn" class="fav-btn" type="button" title="Save as favourite city" aria-label="Save favourite city">
+            <svg viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+          </button>
+        </div>
+        <div class="temp-row">
+          <span id="tempVal" class="temp">--</span><span class="deg" id="tempUnit">°</span>
+        </div>
+        <div id="condText" class="cond">Fetching live weather…</div>
+        <div class="meta-row">
+          <span id="feelsLike">Feels --°</span>
+          <span class="dot">•</span>
+          <span id="hiLo">H --° L --°</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div id="weatherIcon" class="wx-icon" aria-hidden="true"></div>
+        <div class="comfort" title="Comfort score">
+          <svg viewBox="0 0 64 64" class="ring">
+            <circle class="ring-bg" cx="32" cy="32" r="27" />
+            <circle id="comfortArc" class="ring-fg" cx="32" cy="32" r="27" />
+          </svg>
+          <div class="comfort-txt"><b id="comfortVal">--</b><small>comfort</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat glass"><span class="stat-ico">💧</span><b id="humidity">--%</b><small>Humidity</small></div>
+      <div class="stat glass"><span class="stat-ico">🌬️</span><b id="wind">--</b><small>Wind km/h</small></div>
+      <div class="stat glass"><span class="stat-ico">🔆</span><b id="uv">--</b><small>UV index</small></div>
+      <div class="stat glass"><span class="stat-ico">☔</span><b id="rain">--%</b><small>Rain chance</small></div>
+    </section>
+
+    <!-- Hourly -->
+    <section class="card glass">
+      <div class="card-head">
+        <h2>Next 6 hours</h2>
+        <span id="updatedAt" class="muted"></span>
+      </div>
+      <div id="hourly" class="hourly"></div>
+    </section>
+
+    <!-- Outfit -->
+    <section class="card glass">
+      <div class="card-head">
+        <h2>Today's outfit</h2>
+        <span id="outfitHint" class="muted"></span>
+      </div>
+      <div class="seg vibe-seg" role="tablist" aria-label="Outfit vibe">
+        <button class="seg-btn active" data-vibe="college" type="button" role="tab">🎓 College</button>
+        <button class="seg-btn" data-vibe="formal" type="button" role="tab">💼 Formal</button>
+        <button class="seg-btn" data-vibe="sporty" type="button" role="tab">🏃 Sporty</button>
+      </div>
+      <div id="outfit" class="outfit"></div>
+      <p id="outfitNote" class="note"></p>
+    </section>
+
+    <!-- Carry -->
+    <section class="card glass">
+      <div class="card-head">
+        <h2>What to carry</h2>
+        <div class="ready">
+          <svg viewBox="0 0 40 40" class="ready-ring">
+            <circle class="ring-bg" cx="20" cy="20" r="16" />
+            <circle id="readyArc" class="ring-fg" cx="20" cy="20" r="16" />
+          </svg>
+          <span id="readyTxt" class="ready-txt">0/0</span>
+        </div>
+      </div>
+      <ul id="carry" class="carry"></ul>
+      <div id="readyBadge" class="ready-badge">Pack up!</div>
+    </section>
+
+    <!-- Tip / roast -->
+    <section class="card glass tip-card">
+      <div class="card-head">
+        <h2 id="tipTitle">Pro tip</h2>
+        <label class="switch" title="Switch between clean tips and Hinglish roasts">
+          <input id="roastToggle" type="checkbox" />
+          <span class="slider"></span>
+          <span class="switch-label">🔥 Roast mode</span>
+        </label>
+      </div>
+      <p id="tipText" class="tip-text"></p>
+    </section>
+
+    <button id="shareBtn" class="share-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+      Share Outfit Card (PNG)
+    </button>
+    <p class="footer">Live data: Open-Meteo · No API key needed</p>
+  </main>
+
+  <!-- Share modal -->
+  <div id="shareModal" class="modal" hidden>
+    <div class="modal-box glass">
+      <div class="card-head"><h2>Your outfit card</h2><button id="closeModal" class="icon-btn" type="button" aria-label="Close">✕</button></div>
+      <img id="cardPreview" alt="Outfit card preview" />
+      <a id="downloadLink" class="share-btn" download="outfit-card.png">⬇ Download PNG</a>
+    </div>
+  </div>
+
+  <canvas id="cardCanvas" width="1080" height="1350" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

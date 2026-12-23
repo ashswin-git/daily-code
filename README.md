@@ -1,7 +1,7 @@
 # daily-code
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Days](https://img.shields.io/badge/progress-84%2F100-brightgreen)
+![Days](https://img.shields.io/badge/progress-85%2F100-brightgreen)
 
 100 days of small, self-contained Python projects.
 
@@ -110,6 +110,7 @@ Each day lives in its own folder under this monorepo. Original standalone repos 
 | 82 | [day-82-dsa-quiz-master](./day-82-dsa-quiz-master/) | Rich terminal CSE interview MCQ quiz with 49 questions, topic-wise scorecards, explanations, Weak-Spot Drill, XP levels and 11 unlockable badges |
 | 83 | [day-83-mood-movie-series-picker](./day-83-mood-movie-series-picker/) | Chrome/Edge MV3 MoodReel extension: pick a mood, spin a slot-machine Mood Reel for movie & series picks, keep a watchlist and share a ticket-style pick card |
 | 84 | [day-84-habit-streak-tracker](./day-84-habit-streak-tracker/) | Windows desktop (EXE) habit streak tracker with an animated streak fire, GitHub-style contribution grid, confetti and 8 achievements |
+| 85 | [day-85-weather-outfit-advisor](./day-85-weather-outfit-advisor/) | Chrome/Edge MV3 Weather & Outfit Advisor with live Open-Meteo data, animated weather icons, weather-adaptive themes, vibe-based outfit picks, a carry checklist, Desi Roast mode and a PNG outfit card |
 
 ## Progress
 
@@ -201,6 +202,7 @@ Track series milestones, difficulty counts, and completed day folders in [`ACHIE
 - [day-82-dsa-quiz-master](./day-82-dsa-quiz-master/)
 - [day-83-mood-movie-series-picker](./day-83-mood-movie-series-picker/)
 - [day-84-habit-streak-tracker](./day-84-habit-streak-tracker/)
+- [day-85-weather-outfit-advisor](./day-85-weather-outfit-advisor/)
 
 Regenerate the achievements doc after adding a day:
 
