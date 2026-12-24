@@ -2,17 +2,17 @@
 
 Progress tracker for the **100-day** lightweight Python series in this monorepo.
 
-> Last regenerated: 2026-12-23 (Asia/Kolkata calendar date on the box).  
+> Last regenerated: 2026-12-24 (Asia/Kolkata calendar date on the box).  
 > Tip: run `python3 scripts/update_achievements.py` after adding a new `day-*` folder.
 
 ## Series progress
 
 | Metric | Value |
 |--------|-------|
-| **Days done** | **85 / 100** |
-| **Current streak** | **85** consecutive day folders from Day 1 |
+| **Days done** | **86 / 100** |
+| **Current streak** | **86** consecutive day folders from Day 1 |
 | **Easy** | 51 |
-| **Medium** | 34 |
+| **Medium** | 35 |
 | **Hard** | 0 |
 
 ### Milestones
@@ -110,8 +110,9 @@ Progress tracker for the **100-day** lightweight Python series in this monorepo.
 - [x] [day-83-mood-movie-series-picker/](./day-83-mood-movie-series-picker/) — Day 83: Mood-Based Movie & Series Picker (MoodReel) 🍿 (Medium)
 - [x] [day-84-habit-streak-tracker/](./day-84-habit-streak-tracker/) — Day 84: Habit Streak Tracker 🔥 (Medium)
 - [x] [day-85-weather-outfit-advisor/](./day-85-weather-outfit-advisor/) — Day 85: Weather & Outfit Advisor 🌦️👕 (Medium)
+- [x] [day-86-word-of-the-day-vocab-builder/](./day-86-word-of-the-day-vocab-builder/) — Day 86: Word of the Day Vocab Builder (WordSpark) ✨📖 (Medium)
 
-_15 days remaining (day-86 … day-100)._
+_14 days remaining (day-87 … day-100)._
 
 ---
 

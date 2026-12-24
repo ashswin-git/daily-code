@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d1f" />
+  <meta name="description" content="WordSpark: learn a Word of the Day with meaning, Hindi clue, memory hook, and quiz yourself on past words." />
+  <title>WordSpark · Word of the Day</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7c3aed" /><stop offset="1" stop-color="#f59e0b" />
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" class="brand-logo" width="40" height="40" />
+        <div>
+          <p class="hello" id="greeting">Good morning ✨</p>
+          <h1 class="brand-name">Word<span>Spark</span></h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="streak-pill" id="streakPill" title="Day streak">🔥 <b id="streakCount">5</b></span>
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">🔊</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Theme">☀️</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================== TODAY ===================== -->
+      <section class="view active" id="view-today" data-view="today">
+        <div class="today-grid">
+          <div class="today-main">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow" id="todayDate">Thursday, 24 December</p>
+                <h2 class="section-title" id="todayTitle">Word of the Day</h2>
+              </div>
+              <button class="chip-btn" id="backTodayBtn" hidden>↩ Today's word</button>
+            </div>
+
+            <div class="flip-scene" id="flipScene">
+              <div class="flip-card" id="flipCard" role="button" tabindex="0" aria-label="Flip the word card">
+                <!-- FRONT -->
+                <article class="face face-front glass">
+                  <div class="card-top">
+                    <span class="badge cat" id="fCat">GRE</span>
+                    <span class="badge diff" id="fDiff">Medium</span>
+                    <span class="spacer"></span>
+                    <span class="badge status" id="fStatus">Learning</span>
+                  </div>
+                  <div class="word-block">
+                    <h3 class="big-word" id="fWord">Eloquent</h3>
+                    <div class="phon-row">
+                      <span class="pos" id="fPos">adjective</span>
+                      <span class="ipa" id="fIpa">/ˈel.ə.kwənt/</span>
+                      <button class="speak-btn" id="speakBtn" aria-label="Pronounce word">
+                        <span class="spk-ico">🔊</span>
+                        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="meaning" id="fMeaning">Fluent and persuasive when speaking or writing.</p>
+                  <p class="clue" id="fClueFront"><span>हिं</span> <span id="fHindiFront">bolne mein prabhavshali</span></p>
+                  <div class="flip-hint"><span class="flip-ico">↻</span> Tap card to flip for examples &amp; memory hook</div>
+                </article>
+                <!-- BACK -->
+                <article class="face face-back glass">
+                  <div class="card-top">
+                    <span class="badge cat" id="bCat">GRE</span>
+                    <h3 class="back-word" id="bWord">Eloquent</h3>
+                    <span class="spacer"></span>
+                    <span class="flip-ico small">↻</span>
+                  </div>
+                  <div class="back-body">
+                    <p class="lbl">Examples</p>
+                    <p class="example"><span class="ex-tag">🎓</span><span id="bEx1"></span></p>
+                    <p class="example"><span class="ex-tag">💼</span><span id="bEx2"></span></p>
+                    <div class="syn-grid">
+                      <div><p class="lbl">Synonyms</p><div class="tags" id="bSyn"></div></div>
+                      <div><p class="lbl">Antonyms</p><div class="tags ant" id="bAnt"></div></div>
+                    </div>
+                    <p class="clue"><span>हिं</span> <span id="bHindi"></span></p>
+                    <div class="hook"><span class="hook-ico">🧠</span><div><p class="lbl">Memory hook</p><p id="bHook"></p></div></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn primary" id="masterBtn">✅ Mark Mastered</button>
+              <button class="btn" id="bookmarkBtn">🔖 Bookmark</button>
+              <button class="btn" id="nextBtn">Next Word →</button>
+              <button class="btn gold" id="shareBtn">📸 Share Card</button>
+            </div>
+          </div>
+
+          <aside class="today-side">
+            <div class="glass panel goal-panel">
+              <div class="goal-ring-wrap">
+                <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#7c3aed" /><stop offset="1" stop-color="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="50" />
+                  <circle class="ring-fg" id="goalRing" cx="60" cy="60" r="50" />
+                </svg>
+                <div class="ring-label"><b id="goalPct">0%</b><small>goal</small></div>
+              </div>
+              <div class="goal-info">
+                <p class="lbl">Daily goal</p>
+                <ul class="goal-list" id="goalList">
+                  <li data-goal="flip"><span class="tick">○</span> Flip today's card</li>
+                  <li data-goal="learn"><span class="tick">○</span> Master or bookmark it</li>
+                  <li data-goal="quiz"><span class="tick">○</span> Finish a quiz</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="glass panel week-panel">
+              <div class="panel-head"><p class="lbl">This week</p><span class="mini" id="weekCount">0/7 days</span></div>
+              <div class="week-dots" id="weekDots"></div>
+            </div>
+
+            <div class="glass panel lookup-cta">
+              <div>
+                <p class="lbl">Curious about a word?</p>
+                <p class="cta-text">Look up any English word and save it to your Vault.</p>
+              </div>
+              <button class="btn primary small-btn" id="lookupOpenBtn">🔎 Live Lookup</button>
+            </div>
+
+            <div class="glass panel xp-mini">
+              <div class="panel-head"><p class="lbl" id="lvlNameMini">Wordsmith</p><span class="mini" id="xpMini">320 XP</span></div>
+              <div class="bar"><i id="xpBarMini"></i></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===================== VAULT ===================== -->
+      <section class="view" id="view-vault" data-view="vault" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your collection</p>
+            <h2 class="section-title">Word Vault</h2>
+          </div>
+          <span class="mini" id="vaultCount"></span>
+        </div>
+        <div class="vault-stats" id="vaultStats"></div>
+        <div class="search-row">
+          <label class="search glass">
+            <span>🔍</span>
+            <input type="search" id="vaultSearch" placeholder="Search words, meanings, Hindi clues…" autocomplete="off" />
+          </label>
+        </div>
+        <div class="chips" id="vaultChips" role="tablist">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="learning">Learning</button>
+          <button class="chip" data-filter="mastered">Mastered</button>
+          <button class="chip" data-filter="bookmarked">Bookmarked</button>
+        </div>
+        <div class="vault-list" id="vaultList"></div>
+      </section>
+
+      <!-- ===================== QUIZ ===================== -->
+      <section class="view" id="view-quiz" data-view="quiz" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Revise what you've met</p>
+            <h2 class="section-title">Quiz on Past Words</h2>
+          </div>
+        </div>
+        <div id="quizRoot"></div>
+      </section>
+
+      <!-- ===================== STATS ===================== -->
+      <section class="view" id="view-stats" data-view="stats" hidden>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Your progress</p>
+            <h2 class="section-title">Stats &amp; Badges</h2>
+          </div>
+        </div>
+        <div id="statsRoot"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar glass" aria-label="Main">
+      <button class="tab active" data-tab="today"><span class="tab-ico">✨</span><span>Today</span></button>
+      <button class="tab" data-tab="vault"><span class="tab-ico">📚</span><span>Vault</span></button>
+      <button class="tab" data-tab="quiz"><span class="tab-ico">🎯</span><span>Quiz</span></button>
+      <button class="tab" data-tab="stats"><span class="tab-ico">📊</span><span>Stats</span></button>
+    </nav>
+  </div>
+
+  <!-- Lookup drawer -->
+  <div class="overlay" id="lookupOverlay" hidden>
+    <div class="drawer glass" role="dialog" aria-modal="true" aria-labelledby="lookupTitle">
+      <div class="drawer-head">
+        <h3 id="lookupTitle">🔎 Live Word Lookup</h3>
+        <button class="icon-btn" id="lookupClose" aria-label="Close lookup">✕</button>
+      </div>
+      <form class="lookup-form" id="lookupForm">
+        <label class="search glass"><span>🔍</span><input id="lookupInput" placeholder="Type any English word…" autocomplete="off" /></label>
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div class="chips" id="lookupSuggest"></div>
+      <div id="lookupResult" class="lookup-result"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <canvas id="shareCanvas" width="1080" height="1350" hidden></canvas>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

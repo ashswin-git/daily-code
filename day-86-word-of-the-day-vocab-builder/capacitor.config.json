@@ -1,0 +1,9 @@
+{
+  "appId": "com.ashswin.vocabbuilder",
+  "appName": "WordSpark",
+  "webDir": "www",
+  "backgroundColor": "#0b0d1f",
+  "android": {
+    "backgroundColor": "#0b0d1f"
+  }
+}

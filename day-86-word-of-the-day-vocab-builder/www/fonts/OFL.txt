@@ -1,0 +1,2 @@
+The bundled fonts Playfair Display and Plus Jakarta Sans are licensed under the SIL Open Font License, Version 1.1.
+License text: https://openfontlicense.org/
